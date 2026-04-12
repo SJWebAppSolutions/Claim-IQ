@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
+import { normalizeSEO } from '../../utils/seo';
 
 const useLayoutController = () => {
   const [pageData, setPageData] = useState<any>(null);
@@ -46,7 +47,7 @@ const useLayoutController = () => {
 
 }, [pageData]);
 
-  return { pageData, loading };
+  return { pageData, loading,seo: normalizeSEO(pageData?.seo) };
 };
 
 export default useLayoutController;
