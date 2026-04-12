@@ -1,16 +1,15 @@
-require("dotenv").config();
-
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const compression = require("compression");
 
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 
 const errorMiddleware = require("./middlewares/error.middleware");
 const homeRoutes = require("./routes/home.routes");
-const layoutRoutes =  require("./routes/layout.routes");
+const layoutRoutes = require("./routes/layout.routes");
 const aboutRoutes = require("./routes/about.routes");
 const contactRoutes = require("./routes/contact.routes");
 const referralRoutes = require("./routes/referral.routes");
@@ -19,12 +18,12 @@ const policyRoutes = require("./routes/policy.routes");
 
 const app = express();
 
-// Global middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static("public"));
-app.use(
-  cors({
+
+app.use(compression()); // 🔥 added
+
+app.use(cors({
   origin: [
     "http://localhost:3000",
     "http://localhost:5173",
@@ -32,11 +31,13 @@ app.use(
     "https://claimiqconsulting.com"
   ],
   credentials: true
-  })
-);
+}));
 
 app.use(helmet());
-app.use(morgan("dev"));
+
+if (process.env.NODE_ENV !== "production") {
+  app.use(morgan("dev"));
+}
 
 // Routes
 app.use("/api/home", homeRoutes);
@@ -47,10 +48,11 @@ app.use("/api/referral", referralRoutes);
 app.use("/api/service", serviceRoutes);
 app.use("/api/privacy-policy", policyRoutes);
 
-// Swagger
-app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+// Swagger (dev only)
+if (process.env.NODE_ENV !== "production") {
+  app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
-// Error handler
 app.use(errorMiddleware);
 
 module.exports = app;
