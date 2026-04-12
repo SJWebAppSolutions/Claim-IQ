@@ -16,3 +16,7 @@ html {
 .page-content {
   min-height: 60vh;
 }
+
+.fab {
+  color: #115194;
+}
