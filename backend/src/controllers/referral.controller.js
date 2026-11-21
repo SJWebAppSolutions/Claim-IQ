@@ -1,4 +1,4 @@
-const { referralModel, ReferralPage } = require("../models/referral.model");
+const { referralModel, ReferralForm, ReferralPage } = require("../models/referral.model");
 const mailTransporter = require("../config/mail.config");
 
 exports.getReferral = async (req, res) => {
@@ -56,6 +56,17 @@ exports.sendReferralMessage = async (req, res) => {
         message: "Required fields are missing",
       });
     }
+
+    await ReferralForm.create({
+      yourName,
+      yourEmail,
+      yourPhone,
+      practiceName,
+      contactPersonName,
+      theirEmail,
+      theirPhone,
+      notes,
+    });
 
     try {
       await mailTransporter.sendMail({

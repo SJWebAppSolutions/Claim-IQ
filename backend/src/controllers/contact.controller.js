@@ -1,4 +1,4 @@
-const { contactModel, ContactPage } = require("../models/contact.model");
+const { contactModel, ContactForm, ContactPage } = require("../models/contact.model");
 const mailTransporter = require("../config/mail.config");
 
 exports.getContact = async (req, res) => {
@@ -44,6 +44,8 @@ exports.sendMessage = async (req, res) => {
         message: "First name, email and message are required"
       });
     }
+
+    await ContactForm.create({ firstName, lastName, email, telephone, message });
 
     try {
       await mailTransporter.sendMail({

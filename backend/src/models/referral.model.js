@@ -14,6 +14,19 @@ const referralModel = (data = {}) => {
   };
 };
 
+const ReferralFormSchema = new mongoose.Schema({
+  yourName: { type: String, required: true, trim: true },
+  yourEmail: { type: String, required: true, trim: true, lowercase: true },
+  yourPhone: { type: String, trim: true },
+  practiceName: { type: String, required: true, trim: true },
+  contactPersonName: { type: String, required: true, trim: true },
+  theirEmail: { type: String, required: true, trim: true, lowercase: true },
+  theirPhone: { type: String, trim: true },
+  notes: { type: String, trim: true },
+}, { timestamps: true });
+
+const ReferralForm = mongoose.model("ReferralForm", ReferralFormSchema);
+
 const referralPointSchema = new mongoose.Schema(
 {
   title: String
@@ -42,4 +55,4 @@ const ReferralPageSchema = new mongoose.Schema({
 
 const ReferralPage = mongoose.model("ReferralPage", ReferralPageSchema);
 
-module.exports = { referralModel, ReferralPage };
+module.exports = { referralModel, ReferralForm, ReferralPage };

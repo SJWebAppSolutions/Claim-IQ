@@ -11,6 +11,16 @@ const contactModel  = (data = {}) => {
   };
 }
 
+const ContactFormSchema = new mongoose.Schema({
+  firstName: { type: String, required: true, trim: true },
+  lastName: { type: String, trim: true },
+  email: { type: String, required: true, trim: true, lowercase: true },
+  telephone: { type: String, trim: true },
+  message: { type: String, required: true, trim: true },
+}, { timestamps: true });
+
+const ContactForm = mongoose.model("ContactForm", ContactFormSchema);
+
 
 const ContactInfoSchema = new mongoose.Schema(
 {
@@ -41,5 +51,6 @@ const ContactPage = mongoose.model("ContactPage", ContactPageSchema);
 
 module.exports = {
   contactModel,
+  ContactForm,
   ContactPage
 };
