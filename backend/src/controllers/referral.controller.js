@@ -69,7 +69,7 @@ exports.sendReferralMessage = async (req, res) => {
     });
 
     try {
-      await mailTransporter.sendMail({
+      mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
         to: process.env.MAIL_EMAIL,
         subject: `New Referral Submission - ${practiceName}`,
@@ -214,6 +214,8 @@ This email was generated automatically from your referral form.
 </body>
 </html>
 `,
+      }).catch((mailError) => {
+        console.error("Mail failed:", mailError);
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);

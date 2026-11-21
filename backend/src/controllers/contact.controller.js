@@ -48,7 +48,7 @@ exports.sendMessage = async (req, res) => {
     await ContactForm.create({ firstName, lastName, email, telephone, message });
 
     try {
-      await mailTransporter.sendMail({
+      mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
         to: process.env.MAIL_EMAIL,
         subject: 'Contact Form: New Inquiry',
@@ -159,6 +159,8 @@ This email was generated automatically.
 </body>
 </html>
 `
+      }).catch((mailError) => {
+        console.error("Mail failed:", mailError);
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);
