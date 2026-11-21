@@ -134,7 +134,7 @@ const ContactPage = () => {
               required
             />
 
-            <button className="contact-submit" type="submit">
+            <button className="contact-submit" type="submit" disabled={formLoading}>
               {formLoading ? 'Sending...' : 'Send Message'}
             </button>
           </form>

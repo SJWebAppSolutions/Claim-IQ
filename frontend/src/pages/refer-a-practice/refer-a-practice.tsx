@@ -137,7 +137,7 @@ const ReferAPractice = () => {
   </p>
 </div>
 
-            <button className="referral-submit" type="submit">
+            <button className="referral-submit" type="submit" disabled={formLoading}>
               {formLoading ? 'Submitting...' : 'Submit Referral'}{' '}
             </button>
           </form>
