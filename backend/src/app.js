@@ -3,6 +3,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const compression = require("compression");
+const mongoose = require("mongoose"); // 👈 Added to verify DB state
 
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
@@ -38,6 +39,35 @@ app.use(helmet());
 if (process.env.NODE_ENV !== "production") {
   app.use(morgan("dev"));
 }
+
+// Health check route (for cron-job.org / warm-up)
+app.get("/api/health", async (req, res) => {
+  try {
+    const isConnected = mongoose.connection.readyState === 1;
+
+    if (!isConnected) {
+      return res.status(503).json({
+        status: "error",
+        db: "disconnected",
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    await mongoose.connection.db.admin().ping();
+
+    return res.status(200).json({
+      status: "ok",
+      db: "connected",
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    return res.status(503).json({
+      status: "error",
+      db: "unreachable",
+      timestamp: new Date().toISOString()
+    });
+  }
+});
 
 // Routes
 app.use("/api/home", homeRoutes);

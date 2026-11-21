@@ -2,14 +2,11 @@ const serverless = require("serverless-http");
 const app = require("./src/app");
 const connectDB = require("./src/config/db");
 
-let handler;
+const handler = serverless(app);
 
 module.exports.handler = async (event, context) => {
-  // reuse connection
-  if (!handler) {
-    await connectDB();
-    handler = serverless(app);
-  }
+  context.callbackWaitsForEmptyEventLoop = false;
 
+  await connectDB();
   return handler(event, context);
 };
