@@ -32,7 +32,7 @@ Thumbs.db
 # =========================
 backend/coverage/
 backend/dist/
-
+.serverless/
 # =========================
 # Frontend build
 # =========================

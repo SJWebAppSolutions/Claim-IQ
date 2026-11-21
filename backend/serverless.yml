@@ -1,0 +1,35 @@
+service: mern-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+
+plugins:
+  - serverless-dotenv-plugin
+
+build:
+  esbuild:
+    bundle: true
+    minify: true
+    sourcemap: false
+    platform: node
+    target: node18
+    external:
+      - aws-sdk
+
+package:
+  individually: false
+  patterns:
+    - '!node_modules/**'
+    - '!test/**'
+    - '!docs/**'
+    - '!.git/**'
+
+functions:
+  app:
+    handler: lambda.handler
+    memorySize: 1024
+    timeout: 10
+    events:
+      - httpApi: '*'
