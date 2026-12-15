@@ -57,7 +57,7 @@ exports.sendReferralMessage = async (req, res) => {
       });
     }
 
-    await ReferralForm.create({
+     ReferralForm.create({
       yourName,
       yourEmail,
       yourPhone,
@@ -69,7 +69,7 @@ exports.sendReferralMessage = async (req, res) => {
     });
 
     try {
-      mailTransporter.sendMail({
+     await mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
         to: process.env.MAIL_EMAIL,
         subject: `New Referral Submission - ${practiceName}`,

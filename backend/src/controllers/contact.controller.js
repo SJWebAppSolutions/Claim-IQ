@@ -45,10 +45,10 @@ exports.sendMessage = async (req, res) => {
       });
     }
 
-    await ContactForm.create({ firstName, lastName, email, telephone, message });
+     ContactForm.create({ firstName, lastName, email, telephone, message });
 
     try {
-      mailTransporter.sendMail({
+    await  mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
         to: process.env.MAIL_EMAIL,
         subject: 'Contact Form: New Inquiry',
