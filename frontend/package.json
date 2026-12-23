@@ -5,6 +5,7 @@
   "type": "module",
   "description": "React-based CMS theme for Claim Iq",
   "scripts": {
+    "prebuild": "node scripts/generate-sitemap.mjs",
     "start": "vite",
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -15,6 +16,7 @@
     "axios": "^1.16.1",
     "embla-carousel-autoplay": "8.6.0",
     "embla-carousel-react": "8.6.0",
+    "marked": "^18.4.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-router-dom": "^7.16.0",

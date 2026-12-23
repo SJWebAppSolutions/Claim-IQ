@@ -1,3 +1,4 @@
+import { withBlogLink } from '../../utils/blog-nav';
 import './index.css';
 
 const Footer = ({ pageData }: any) => {
@@ -22,7 +23,7 @@ const Footer = ({ pageData }: any) => {
         {!!footer?.navigation?.length && (
           <div className="footer-column">
             <h3>Important Links</h3>
-            {footer?.navigation?.map((l: any) => (
+            {withBlogLink(footer?.navigation)?.map((l: any) => (
               <a key={l?.path} href={l?.path} className="footer-link">
                 {l?.label}
               </a>
