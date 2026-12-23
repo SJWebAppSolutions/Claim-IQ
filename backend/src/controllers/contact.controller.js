@@ -1,6 +1,6 @@
 
-const { contactModel, ContactPage } = require("../models/contact.model");
-const mailTransporter = require("../config/mail.config.js");
+const { contactModel, ContactForm, ContactPage } = require("../models/contact.model");
+const mailTransporter = require("../config/mail.config");
 const { getFormRecipient, escapeFields } = require("../utils/mail.utils");
 
 exports.getContact = async (req, res) => {
@@ -48,7 +48,13 @@ exports.sendMessage = async (req, res) => {
       });
     }
 
-     ContactForm.create({ firstName, lastName, email, telephone, message });
+    await ContactForm.create({
+      firstName: rawData.firstName,
+      lastName: rawData.lastName,
+      email: rawData.email,
+      telephone: rawData.telephone,
+      message: rawData.message,
+    });
 
     try {
     await  mailTransporter.sendMail({
@@ -163,8 +169,6 @@ This email was generated automatically.
 </body>
 </html>
 `
-      }).catch((mailError) => {
-        console.error("Mail failed:", mailError);
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);

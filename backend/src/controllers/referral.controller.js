@@ -1,5 +1,5 @@
-const { referralModel, ReferralPage } = require("../models/referral.model");
-const mailTransporter = require("../config/mail.config.js");
+const { referralModel, ReferralForm, ReferralPage } = require("../models/referral.model");
+const mailTransporter = require("../config/mail.config");
 const { getFormRecipient, escapeFields } = require("../utils/mail.utils");
 
 exports.getReferral = async (req, res) => {
@@ -59,15 +59,15 @@ exports.sendReferralMessage = async (req, res) => {
       });
     }
 
-     ReferralForm.create({
-      yourName,
-      yourEmail,
-      yourPhone,
-      practiceName,
-      contactPersonName,
-      theirEmail,
-      theirPhone,
-      notes,
+    await ReferralForm.create({
+      yourName: rawData.yourName,
+      yourEmail: rawData.yourEmail,
+      yourPhone: rawData.yourPhone,
+      practiceName: rawData.practiceName,
+      contactPersonName: rawData.contactPersonName,
+      theirEmail: rawData.theirEmail,
+      theirPhone: rawData.theirPhone,
+      notes: rawData.notes,
     });
 
     try {
@@ -217,8 +217,6 @@ This email was generated automatically from your referral form.
 </body>
 </html>
 `,
-      }).catch((mailError) => {
-        console.error("Mail failed:", mailError);
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);
