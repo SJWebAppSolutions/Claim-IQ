@@ -1,5 +1,6 @@
 const { contactModel, ContactPage } = require("../models/contact.model");
 const mailTransporter = require("../config/mail.config.js");
+const { getFormRecipient, escapeFields } = require("../utils/mail.utils");
 
 exports.getContact = async (req, res) => {
   try {
@@ -34,7 +35,8 @@ exports.getContact = async (req, res) => {
 
 exports.sendMessage = async (req, res) => {
   try {
-    const contactData = contactModel(req.body);
+    const rawData = contactModel(req.body);
+    const contactData = escapeFields(rawData);
 
     const { firstName, lastName, email, telephone, message } = contactData;
 
@@ -46,9 +48,10 @@ exports.sendMessage = async (req, res) => {
     }
 
     try {
-      mailTransporter.sendMail({
+      await mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
-        to: process.env.MAIL_EMAIL,
+        to: getFormRecipient(),
+        replyTo: rawData.email,
         subject: 'Contact Form: New Inquiry',
         html: `
 <!DOCTYPE html>
@@ -145,7 +148,7 @@ Reply to Inquiry →
 <td style="background:#f8fafc;padding:16px 30px;text-align:center;font-size:12px;color:#64748b;">
 This email was generated automatically.
 <br />
-© ${new Date().getFullYear()} Your Company Name
+© ${new Date().getFullYear()} Claim IQ
 </td>
 </tr>
 
@@ -160,6 +163,10 @@ This email was generated automatically.
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);
+      return res.status(500).json({
+        success: false,
+        message: "We could not send your message right now. Please call us at 943-294-7296 or email info@claimiqconsulting.com.",
+      });
     }
 
     res.status(200).json({

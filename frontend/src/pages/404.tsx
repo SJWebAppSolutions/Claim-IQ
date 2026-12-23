@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router-dom";
+import SetSEODetails from "../components/seo/seo";
+import { NOT_FOUND_SEO } from "../utils/page-seo";
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
 
   return (
     <div className="notfound-wrapper">
+      <SetSEODetails {...NOT_FOUND_SEO} />
       <div className="notfound-card">
         <div className="notfound-icon">!</div>
 
@@ -27,7 +30,7 @@ const NotFoundPage = () => {
           </button>
         </div>
 
-        <footer>© {new Date().getFullYear()} Company Name. All rights reserved.</footer>
+        <footer>© {new Date().getFullYear()} Claim IQ. All rights reserved.</footer>
       </div>
     </div>
   );
