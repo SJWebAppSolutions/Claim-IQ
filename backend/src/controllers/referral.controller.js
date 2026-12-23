@@ -1,5 +1,6 @@
-const { referralModel, ReferralForm, ReferralPage } = require("../models/referral.model");
-const mailTransporter = require("../config/mail.config");
+const { referralModel, ReferralPage } = require("../models/referral.model");
+const mailTransporter = require("../config/mail.config.js");
+const { getFormRecipient, escapeFields } = require("../utils/mail.utils");
 
 exports.getReferral = async (req, res) => {
   try {
@@ -31,7 +32,8 @@ exports.getReferral = async (req, res) => {
 
 exports.sendReferralMessage = async (req, res) => {
   try {
-    const referralData = referralModel(req.body);
+    const rawData = referralModel(req.body);
+    const referralData = escapeFields(rawData);
 
     const {
       yourName,
@@ -69,9 +71,10 @@ exports.sendReferralMessage = async (req, res) => {
     });
 
     try {
-     await mailTransporter.sendMail({
+      await mailTransporter.sendMail({
         from: `"Website Contact" <${process.env.MAIL_EMAIL}>`,
-        to: process.env.MAIL_EMAIL,
+        to: getFormRecipient(),
+        replyTo: rawData.yourEmail,
         subject: `New Referral Submission - ${practiceName}`,
         html: `
 <!DOCTYPE html>
@@ -201,7 +204,7 @@ This email was generated automatically from your referral form.
 
 <br><br>
 
-© ${new Date().getFullYear()} Your Company Name
+© ${new Date().getFullYear()} Claim IQ
 </td>
 </tr>
 
@@ -219,6 +222,10 @@ This email was generated automatically from your referral form.
       });
     } catch (mailError) {
       console.error("Mail failed:", mailError);
+      return res.status(500).json({
+        success: false,
+        message: "We could not send your message right now. Please call us at 943-294-7296 or email info@claimiqconsulting.com.",
+      });
     }
 
     res.status(200).json({

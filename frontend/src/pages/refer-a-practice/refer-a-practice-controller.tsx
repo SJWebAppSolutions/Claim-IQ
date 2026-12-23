@@ -74,7 +74,8 @@ const referAPracticeController = () => {
       }
     } catch (error) {
       console.error('error', error);
-      toast.error('Server error ❌');
+      const serverMessage = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
+      toast.error(serverMessage || 'Something went wrong. Please call 943-294-7296 or email info@claimiqconsulting.com.');
     } finally {
       setFormLoading(false);
     }

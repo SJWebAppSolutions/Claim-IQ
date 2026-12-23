@@ -1,0 +1,65 @@
+// Page titles and descriptions for search engines, kept in code so they can be
+// updated without touching the database. Keep titles under ~60 characters and
+// descriptions under ~155 characters so Google shows them in full.
+
+export const SITE_URL = 'https://claimiqconsulting.com';
+export const SITE_NAME = 'Claim IQ';
+
+export interface PageSEO {
+  title: string;
+  description: string;
+  robots?: string;
+}
+
+export const PAGE_SEO: Record<string, PageSEO> = {
+  '/': {
+    title: 'Dental Billing Services Nationwide | Claim IQ',
+    description:
+      'Outsourced dental insurance billing, verification, claims posting and denial management for practices nationwide. Try verification free for 2 weeks.',
+  },
+  '/about-us': {
+    title: 'About Claim IQ | Dental Revenue Cycle Experts',
+    description:
+      'Claim IQ helps dental practices nationwide get paid faster with expert insurance billing, verification and revenue cycle management.',
+  },
+  '/services': {
+    title: 'Dental Billing, Verification & Claims Posting | Claim IQ',
+    description:
+      'Dental insurance billing, CDT coding, claim submission, denial appeals, verification, payment posting and merchant processing for dental practices.',
+  },
+  '/contact-us': {
+    title: 'Contact Claim IQ | Free Dental Billing Consultation',
+    description:
+      'Schedule a free consultation with Claim IQ. Call 943-294-7296 or send us a message to learn how we can reduce denials and speed up insurance payments.',
+  },
+  '/refer-practice': {
+    title: 'Refer a Dental Practice | Claim IQ',
+    description:
+      'Know a dental practice struggling with insurance billing? Refer them to Claim IQ for expert billing, insurance verification and claims management.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Claim IQ',
+    description:
+      'How Claim IQ collects, uses and protects the information you submit through our website.',
+  },
+  // The blog is still a placeholder, so keep it out of search results until it has posts.
+  '/blog': {
+    title: 'Dental Billing Blog | Claim IQ',
+    description:
+      'Guides on dental insurance billing, claim denials, insurance verification, CDT codes and revenue cycle management from the Claim IQ team.',
+    robots: 'noindex, follow',
+  },
+};
+
+export const NOT_FOUND_SEO: PageSEO = {
+  title: 'Page Not Found | Claim IQ',
+  description: 'The page you are looking for does not exist.',
+  robots: 'noindex, follow',
+};
+
+export const getPageSEO = (pathname: string): PageSEO & { canonical?: string } => {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const page = PAGE_SEO[path];
+  if (!page) return NOT_FOUND_SEO;
+  return { ...page, canonical: `${SITE_URL}${path === '/' ? '/' : path}` };
+};
