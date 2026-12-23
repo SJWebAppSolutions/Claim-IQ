@@ -2,6 +2,8 @@
 // updated without touching the database. Keep titles under ~60 characters and
 // descriptions under ~155 characters so Google shows them in full.
 
+import { BLOG_POSTS, getPost } from './blog';
+
 export const SITE_URL = 'https://claimiqconsulting.com';
 export const SITE_NAME = 'Claim IQ';
 
@@ -42,12 +44,10 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     description:
       'How Claim IQ collects, uses and protects the information you submit through our website.',
   },
-  // The blog is still a placeholder, so keep it out of search results until it has posts.
-  '/blog': {
+    '/blog': {
     title: 'Dental Billing Blog | Claim IQ',
     description:
       'Guides on dental insurance billing, claim denials, insurance verification, CDT codes and revenue cycle management from the Claim IQ team.',
-    robots: 'noindex, follow',
   },
 };
 
@@ -59,7 +59,20 @@ export const NOT_FOUND_SEO: PageSEO = {
 
 export const getPageSEO = (pathname: string): PageSEO & { canonical?: string } => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  if (path.startsWith('/blog/')) {
+    const post = getPost(path.slice('/blog/'.length));
+    if (!post) return NOT_FOUND_SEO;
+    return {
+      title: `${post.title} | ${SITE_NAME}`,
+      description: post.description,
+      canonical: `${SITE_URL}${path}`,
+    };
+  }
   const page = PAGE_SEO[path];
   if (!page) return NOT_FOUND_SEO;
+  // Keep the blog out of search results until it has at least one post.
+  if (path === '/blog' && BLOG_POSTS.length === 0) {
+    return { ...page, robots: 'noindex, follow', canonical: `${SITE_URL}/blog` };
+  }
   return { ...page, canonical: `${SITE_URL}${path === '/' ? '/' : path}` };
 };

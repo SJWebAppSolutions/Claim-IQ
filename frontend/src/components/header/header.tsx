@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import './index.css';
+import { withBlogLink } from '../../utils/blog-nav';
 
 const Header = ({ pageData }: any) => {
-  const { header, footer } = pageData;
+  const { header: rawHeader, footer } = pageData;
+  const header = { ...rawHeader, menu: withBlogLink(rawHeader?.menu) };
 
   const [menuOpen, setMenuOpen] = useState(false);
 

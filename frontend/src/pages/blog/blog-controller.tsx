@@ -1,10 +1,12 @@
+import { BLOG_POSTS } from '../../utils/blog';
+
 const blogController = () => {
   const breadcrumb = [
     { path: '/', label: 'Home' },
-    { path: '/contact-us', label: 'Contact Us' },
+    { label: 'Blog' },
   ];
 
-  return { breadcrumb };
+  return { breadcrumb, posts: BLOG_POSTS };
 };
 
 export default blogController;

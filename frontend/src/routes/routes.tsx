@@ -7,6 +7,7 @@ import {
   ServicePage,
   ReferalAPracticePage,
   BlogPage,
+  BlogPostPage,
   PrivacyPolicyPage
 } from '../pages';
 import { Layout } from '../components/layout';
@@ -22,6 +23,7 @@ const AppRoutes = () => {
         <Route path="services" element={<ServicePage />} />
         <Route path="refer-practice" element={<ReferalAPracticePage />} />
         <Route path="blog" element={<BlogPage />} />
+        <Route path="blog/:slug" element={<BlogPostPage />} />
         <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
 
       </Route>
