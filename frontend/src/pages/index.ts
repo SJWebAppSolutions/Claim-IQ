@@ -14,7 +14,7 @@ const BlogPostPage = lazy(() => import('./blog/blog-post'));
 const TermsPage = lazy(() => import('../site/pages').then((m) => ({ default: m.TermsPage })));
 const AccessibilityPage = lazy(() => import('../site/pages').then((m) => ({ default: m.AccessibilityPage })));
 const CookieSettingsPage = lazy(() => import('../site/pages').then((m) => ({ default: m.CookieSettingsPage })));
-const PrivacyPolicyPage = lazy(() => import('./privacy-policy'));
+const PrivacyPolicyPage = lazy(() => import('../site/pages').then((m) => ({ default: m.PrivacyPage })));
 
 
 
