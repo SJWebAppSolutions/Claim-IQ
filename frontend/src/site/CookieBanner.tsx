@@ -17,7 +17,7 @@ const CookieBanner = () => {
       role="region"
       aria-label="Cookie notice"
       style={{
-        position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 1000, maxWidth: 1200, margin: '0 auto',
+        position: 'fixed', left: 16, right: 16, bottom: 96, zIndex: 1000, maxWidth: 1200, margin: '0 auto',
         background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: 18, boxShadow: '0 12px 40px rgba(11, 31, 58, 0.15)',
         padding: '20px 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16,
       }}
