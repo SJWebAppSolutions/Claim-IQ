@@ -11,6 +11,10 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
   ['/', '1.0'],
   ['/services', '0.9'],
+  ['/services/insurance-verification', '0.8'],
+  ['/services/dental-insurance-billing', '0.8'],
+  ['/services/claims-posting', '0.8'],
+  ['/services/merchant-processing', '0.8'],
   ['/about-us', '0.8'],
   ['/contact-us', '0.7'],
   ['/refer-practice', '0.6'],

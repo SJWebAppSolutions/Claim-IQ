@@ -17,7 +17,7 @@ export const PAGE_SEO: Record<string, PageSEO> = {
   '/': {
     title: 'Dental Billing Services Nationwide | Claim IQ',
     description:
-      'Outsourced dental insurance billing, verification, claims posting and denial management for practices nationwide. Try verification free for 2 weeks.',
+      'Outsourced dental insurance billing, verification, claims posting and merchant processing for dental practices nationwide. Book a free consultation.',
   },
   '/about-us': {
     title: 'About Claim IQ | Dental Revenue Cycle Experts',
@@ -28,6 +28,26 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     title: 'Dental Billing, Verification & Claims Posting | Claim IQ',
     description:
       'Dental insurance billing, CDT coding, claim submission, denial appeals, verification, payment posting and merchant processing for dental practices.',
+  },
+  '/services/insurance-verification': {
+    title: 'Dental Insurance Verification Services | Claim IQ',
+    description:
+      'Eligibility and full breakdown verification for general and specialty dental practices, completed ahead of appointments in your practice software.',
+  },
+  '/services/dental-insurance-billing': {
+    title: 'Dental Insurance Billing & Claims Submission | Claim IQ',
+    description:
+      'Clean claim submission, follow-up and denial appeals for dental practices nationwide, handled inside the practice management software you already use.',
+  },
+  '/services/claims-posting': {
+    title: 'Dental Claims & Payment Posting | Claim IQ',
+    description:
+      'Accurate insurance payment posting, typically within 24–48 hours, so your ledgers, patient balances and reports stay current.',
+  },
+  '/services/merchant-processing': {
+    title: 'Dental Merchant Processing with Payroc | Claim IQ',
+    description:
+      'Card processing for dental practices through our partner Payroc. Request a free rate review of your current statement.',
   },
   '/contact-us': {
     title: 'Contact Claim IQ | Free Dental Billing Consultation',

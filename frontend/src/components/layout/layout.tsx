@@ -1,5 +1,6 @@
-import { Header } from '../header';
-import { Footer } from '../footer';
+import SiteHeader from '../../site/SiteHeader';
+import SiteFooter from '../../site/SiteFooter';
+import '../../site/site.css';
 import { Outlet, useLocation } from 'react-router-dom';
 import React from 'react';
 import { ScrollToTop } from '../scroll-to-top';
@@ -8,10 +9,8 @@ import SetSEODetails from '../seo/seo';
 import { getPageSEO, SITE_NAME } from '../../utils/page-seo';
 
 const Layout = () => {
-  const { pageData, loading, seo } = useLayoutController();
+  const { seo } = useLayoutController();
   const { pathname } = useLocation();
-
-  if (loading) return null;
 
   // Titles, descriptions and canonical links come from code (utils/page-seo.ts).
   // Shared values such as the social share image still come from the database.
@@ -22,23 +21,23 @@ const Layout = () => {
     description: page.description,
     ogTitle: page.title,
     ogDescription: page.description,
-    ogType: seo.ogType ?? 'website',
-    siteName: seo.siteName ?? SITE_NAME,
+    ogType: seo?.ogType ?? 'website',
+    siteName: seo?.siteName ?? SITE_NAME,
     canonical: page.canonical,
     ogUrl: page.canonical,
     robots: page.robots ?? 'index, follow',
   };
 
   return (
-    <>
+    <div className="ciq-site">
       <SetSEODetails {...pageSeo} />
-      <Header pageData={pageData}/>
-      <main className="page-content">
+      <SiteHeader />
+      <main id="main" className="page-content">
         <Outlet />
       </main>
-      <Footer pageData={pageData}/>
+      <SiteFooter />
       <ScrollToTop />
-    </>
+    </div>
   );
 };
 

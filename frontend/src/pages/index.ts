@@ -1,14 +1,18 @@
 import { lazy } from 'react';
 import './index.css';
-const HomePage = lazy(() => import('./home'));
-const AboutPage = lazy(() => import('./about-us'));
-const ContactPage = lazy(() => import('./contact-us'));
-const ServicePage = lazy(() => import('./service'));
-const ReferalAPracticePage = lazy(() => import('./refer-a-practice'));
+const HomePage = lazy(() => import('../site/pages').then((m) => ({ default: m.HomePage })));
+const AboutPage = lazy(() => import('../site/pages').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('../site/pages').then((m) => ({ default: m.ContactPage })));
+const ServicePage = lazy(() => import('../site/pages').then((m) => ({ default: m.ServicesPage })));
+const VerificationPage = lazy(() => import('../site/pages').then((m) => ({ default: m.VerificationPage })));
+const BillingPage = lazy(() => import('../site/pages').then((m) => ({ default: m.BillingPage })));
+const PostingPage = lazy(() => import('../site/pages').then((m) => ({ default: m.PostingPage })));
+const MerchantPage = lazy(() => import('../site/pages').then((m) => ({ default: m.MerchantPage })));
+const ReferalAPracticePage = lazy(() => import('../site/pages').then((m) => ({ default: m.ReferPage })));
 const BlogPage = lazy(() => import('./blog'));
 const BlogPostPage = lazy(() => import('./blog/blog-post'));
 const PrivacyPolicyPage = lazy(() => import('./privacy-policy'));
 
 
 
-export { HomePage, AboutPage, ContactPage, ServicePage, ReferalAPracticePage, BlogPage, BlogPostPage, PrivacyPolicyPage };
+export { HomePage, AboutPage, ContactPage, ServicePage, VerificationPage, BillingPage, PostingPage, MerchantPage, ReferalAPracticePage, BlogPage, BlogPostPage, PrivacyPolicyPage };

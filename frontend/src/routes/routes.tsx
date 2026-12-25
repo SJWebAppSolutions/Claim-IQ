@@ -5,6 +5,10 @@ import {
   AboutPage,
   ContactPage,
   ServicePage,
+  VerificationPage,
+  BillingPage,
+  PostingPage,
+  MerchantPage,
   ReferalAPracticePage,
   BlogPage,
   BlogPostPage,
@@ -21,6 +25,10 @@ const AppRoutes = () => {
         <Route path="about-us" element={<AboutPage />} />
         <Route path="contact-us" element={<ContactPage />} />
         <Route path="services" element={<ServicePage />} />
+        <Route path="services/insurance-verification" element={<VerificationPage />} />
+        <Route path="services/dental-insurance-billing" element={<BillingPage />} />
+        <Route path="services/claims-posting" element={<PostingPage />} />
+        <Route path="services/merchant-processing" element={<MerchantPage />} />
         <Route path="refer-practice" element={<ReferalAPracticePage />} />
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:slug" element={<BlogPostPage />} />
