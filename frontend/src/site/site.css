@@ -54,3 +54,6 @@ body { margin: 0; color: #0F172A; background: #FFFFFF; }
 @media (max-width: 760px) {
   .ciq-site main [style*="left: -24px"] { left: 12px !important; width: auto !important; right: 12px; }
 }
+
+/* Legal pages: tighter heading leading */
+.ciq-site main article h1 { line-height: 1.15; }

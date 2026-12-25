@@ -15,6 +15,8 @@ const pages = [
   ['/services/dental-insurance-billing', '0.8'],
   ['/services/claims-posting', '0.8'],
   ['/services/merchant-processing', '0.8'],
+  ['/terms-of-use', '0.3'],
+  ['/accessibility', '0.3'],
   ['/about-us', '0.8'],
   ['/contact-us', '0.7'],
   ['/refer-practice', '0.6'],

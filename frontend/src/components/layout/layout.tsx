@@ -1,5 +1,6 @@
 import SiteHeader from '../../site/SiteHeader';
 import SiteFooter from '../../site/SiteFooter';
+import CookieBanner from '../../site/CookieBanner';
 import '../../site/site.css';
 import { Outlet, useLocation } from 'react-router-dom';
 import React from 'react';
@@ -36,6 +37,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <SiteFooter />
+      <CookieBanner />
       <ScrollToTop />
     </div>
   );

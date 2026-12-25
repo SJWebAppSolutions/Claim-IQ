@@ -64,6 +64,19 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     description:
       'How Claim IQ collects, uses and protects the information you submit through our website.',
   },
+  '/terms-of-use': {
+    title: 'Terms of Use | Claim IQ',
+    description: 'The terms that govern your use of the Claim IQ website, claimiqconsulting.com.',
+  },
+  '/accessibility': {
+    title: 'Accessibility Statement | Claim IQ',
+    description: 'Claim IQ aims to meet WCAG 2.1 Level AA. Tell us if any part of our website is hard to use and we will help.',
+  },
+  '/cookie-settings': {
+    title: 'Cookie Settings | Claim IQ',
+    description: 'Choose which optional analytics and advertising cookies Claim IQ can use on this website.',
+    robots: 'noindex, follow',
+  },
     '/blog': {
     title: 'Dental Billing Blog | Claim IQ',
     description:

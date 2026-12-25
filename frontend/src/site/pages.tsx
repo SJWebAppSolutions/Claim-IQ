@@ -7,6 +7,8 @@ import services from './content/services';
 import about from './content/about';
 import contact from './content/contact';
 import refer from './content/refer';
+import terms from './content/terms';
+import accessibility from './content/accessibility';
 import svcBilling from './content/svc-billing';
 import svcPosting from './content/svc-posting';
 import svcMerchant from './content/svc-merchant';
@@ -22,6 +24,9 @@ export const AboutPage = () => <Html html={about} />;
 export const BillingPage = () => <Html html={svcBilling} />;
 export const PostingPage = () => <Html html={svcPosting} />;
 export const MerchantPage = () => <Html html={svcMerchant} />;
+export const TermsPage = () => <Html html={terms} />;
+export const AccessibilityPage = () => <Html html={accessibility} />;
+export { default as CookieSettingsPage } from './CookieSettings';
 
 const val = (fd: FormData, k: string) => String(fd.get(k) ?? '').trim();
 
