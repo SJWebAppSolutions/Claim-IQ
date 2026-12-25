@@ -12,7 +12,10 @@ import {
   ReferalAPracticePage,
   BlogPage,
   BlogPostPage,
-  PrivacyPolicyPage
+  PrivacyPolicyPage,
+  TermsPage,
+  AccessibilityPage,
+  CookieSettingsPage
 } from '../pages';
 import { Layout } from '../components/layout';
 import NotFoundPage from '../pages/404';
@@ -33,6 +36,9 @@ const AppRoutes = () => {
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:slug" element={<BlogPostPage />} />
         <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="terms-of-use" element={<TermsPage />} />
+        <Route path="accessibility" element={<AccessibilityPage />} />
+        <Route path="cookie-settings" element={<CookieSettingsPage />} />
 
       </Route>
 
