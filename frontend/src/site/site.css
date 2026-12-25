@@ -1,0 +1,56 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+body { margin: 0; color: #0F172A; background: #FFFFFF; }
+.ciq-site, .ciq-site * { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.ciq-site a { color: #1D4ED8; text-decoration: none; }
+.ciq-site a:hover { color: #1E40AF; }
+.ciq-site img { max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+@media (max-width: 760px) { .wrap { padding: 0 20px; } }
+.ciq-site :focus-visible { outline: 3px solid #F5B83D; outline-offset: 2px; }
+.ciq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.ciq-header { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 50; }
+.ciq-skip { position: absolute; left: -9999px; top: 8px; background: #0B1F3A; color: #FFFFFF !important; padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 60; }
+.ciq-skip:focus { left: 16px; }
+.ciq-header-inner { max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ciq-logo-link { text-decoration: none; }
+.ciq-nav-wrap { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: flex-end; }
+.ciq-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; font-weight: 600; }
+.ciq-site .ciq-nav a { color: #0F172A; padding: 6px 0; border-bottom: 2px solid transparent; }
+.ciq-site .ciq-nav a:hover { color: #2563EB; }
+.ciq-site .ciq-nav a.is-active { color: #2563EB; border-bottom-color: #2563EB; }
+.ciq-header-cta { display: flex; align-items: center; gap: 18px; }
+.ciq-site .ciq-phone { font-size: 15px; font-weight: 700; color: #0B1F3A; white-space: nowrap; }
+.ciq-site .ciq-btn { background: #2563EB; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 10px; white-space: nowrap; }
+.ciq-site .ciq-btn:hover { background: #1D4ED8; color: #FFFFFF; }
+.ciq-menu-btn { display: none; background: none; border: 1px solid #CBD5E1; border-radius: 10px; padding: 8px; cursor: pointer; }
+@media (max-width: 1080px) {
+  .ciq-header-inner { flex-wrap: wrap; padding: 12px 20px; }
+  .ciq-menu-btn { display: inline-flex; }
+  .ciq-nav-wrap { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 16px; padding: 8px 0 12px; }
+  .ciq-nav-wrap.is-open { display: flex; }
+  .ciq-nav { flex-direction: column; gap: 0; font-size: 17px; }
+  .ciq-site .ciq-nav a { padding: 12px 0; border-bottom: 1px solid #E2E8F0; }
+  .ciq-site .ciq-nav a.is-active { border-bottom-color: #E2E8F0; }
+  .ciq-header-cta { justify-content: space-between; }
+}
+
+/* Small interaction polish on the design's buttons and cards */
+.ciq-site main a[style*="border-radius: 12px"], .ciq-site main button[type="submit"] { transition: filter .15s ease, transform .15s ease; }
+.ciq-site main a[style*="border-radius: 12px"]:hover, .ciq-site main button[type="submit"]:hover { filter: brightness(0.94); }
+.ciq-site main button[type="submit"]:disabled { opacity: .6; cursor: wait; }
+.ciq-site details summary { cursor: pointer; }
+
+/* Pages that still use the older components (blog, privacy policy) */
+.ciq-legacy { padding: 0 0 64px; }
+
+/* Keep the hero's floating "Today's claims" card inside the screen on phones */
+@media (max-width: 760px) {
+  .ciq-site main [style*="left: -24px"] { left: 12px !important; width: auto !important; right: 12px; }
+}
