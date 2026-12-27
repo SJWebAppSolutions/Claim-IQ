@@ -30,7 +30,6 @@ const NotFoundPage = () => {
           </button>
         </div>
 
-        <footer>© {new Date().getFullYear()} Claim IQ. All rights reserved.</footer>
       </div>
     </div>
   );

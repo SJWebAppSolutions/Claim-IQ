@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import Html from './Html';
@@ -32,7 +32,33 @@ export { default as CookieSettingsPage } from './CookieSettings';
 
 const val = (fd: FormData, k: string) => String(fd.get(k) ?? '').trim();
 
+// Spam trap: a hidden field people never see or fill in. Bots that fill every
+// field get a normal-looking "thank you" but nothing is sent.
+const useHoneypot = () =>
+  useEffect(() => {
+    document.querySelectorAll<HTMLFormElement>('main form').forEach((form) => {
+      if (form.querySelector('input[name="website_url"]')) return;
+      const wrap = document.createElement('div');
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.cssText = 'position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden';
+      wrap.innerHTML = '<label>Leave this field empty<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label>';
+      form.appendChild(wrap);
+      form.dataset.openedAt = String(Date.now());
+    });
+  }, []);
+
+const looksLikeSpam = (form: HTMLFormElement) => {
+  const trap = form.querySelector<HTMLInputElement>('input[name="website_url"]');
+  const openedAt = Number(form.dataset.openedAt || 0);
+  return Boolean(trap?.value) || (openedAt > 0 && Date.now() - openedAt < 3000);
+};
+
 async function send(form: HTMLFormElement, url: string, body: Record<string, string>) {
+  if (looksLikeSpam(form)) {
+    toast.success('Thank you! Your message was sent. We will be in touch soon.');
+    form.reset();
+    return;
+  }
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (button) button.disabled = true;
   try {
@@ -52,6 +78,7 @@ async function send(form: HTMLFormElement, url: string, body: Record<string, str
 }
 
 export const ContactPage = () => {
+  useHoneypot();
   const onSubmit = (e: React.FormEvent<HTMLElement>) => {
     const form = e.target as HTMLFormElement;
     if (form.tagName !== 'FORM') return;
@@ -76,6 +103,7 @@ export const ContactPage = () => {
 };
 
 export const ReferPage = () => {
+  useHoneypot();
   const onSubmit = (e: React.FormEvent<HTMLElement>) => {
     const form = e.target as HTMLFormElement;
     if (form.tagName !== 'FORM') return;

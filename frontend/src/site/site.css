@@ -57,3 +57,8 @@ body { margin: 0; color: #0F172A; background: #FFFFFF; }
 
 /* Legal pages: tighter heading leading */
 .ciq-site main article h1 { line-height: 1.15; }
+
+/* Keep the chat bubble from covering the last lines of the footer on phones */
+@media (max-width: 760px) {
+  .ciq-site footer { padding-bottom: 96px !important; }
+}
