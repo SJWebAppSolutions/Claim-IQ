@@ -45,7 +45,7 @@ const SiteHeader = () => {
             ))}
           </nav>
           <div className="ciq-header-cta">
-            <a href="tel:9432947296" className="ciq-phone">943-294-7296</a>
+            <a href="tel:+19432947296" className="ciq-phone">943-294-7296</a>
             <Link to="/contact-us" className="ciq-btn">Free consultation</Link>
           </div>
         </div>

@@ -39,10 +39,8 @@ const AppRoutes = () => {
         <Route path="terms-of-use" element={<TermsPage />} />
         <Route path="accessibility" element={<AccessibilityPage />} />
         <Route path="cookie-settings" element={<CookieSettingsPage />} />
-
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
-
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 };

@@ -5,7 +5,7 @@ import { getConsent, onConsentChange, saveConsent } from './consent';
 const btn = { fontFamily: 'inherit', fontWeight: 700, fontSize: 15, borderRadius: 10, cursor: 'pointer' } as const;
 
 const CookieBanner = () => {
-  const [show, setShow] = useState(() => !getConsent().decided);
+  const [show, setShow] = useState(() => typeof window !== 'undefined' && !getConsent().decided);
   const { pathname } = useLocation();
 
   useEffect(() => onConsentChange(() => setShow(!getConsent().decided)), []);
