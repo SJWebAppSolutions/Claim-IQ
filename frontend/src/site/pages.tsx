@@ -19,6 +19,7 @@ import ver0 from './content/svc-verification-0';
 import ver2 from './content/svc-verification-2';
 import svcOralSurgery from './content/svc-oral-surgery';
 import svcDso from './content/svc-dso';
+import pricingHtml from './content/pricing';
 import { BLOG_POSTS, formatDate } from '../utils/blog';
 
 const API = import.meta.env.VITE_API_URL;
@@ -45,6 +46,7 @@ const homeHtml = home.replace('<!--BLOG_CARDS-->', blogCards);
 export const HomePage = () => <Html html={homeHtml} />;
 export const OralSurgeryPage = () => <Html html={svcOralSurgery} />;
 export const DsoPage = () => <Html html={svcDso} />;
+export const PricingPage = () => <Html html={pricingHtml} />;
 export const ServicesPage = () => <Html html={services} />;
 export const AboutPage = () => <Html html={about} />;
 export const BillingPage = () => <Html html={svcBilling} />;

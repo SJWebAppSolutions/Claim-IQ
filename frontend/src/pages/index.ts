@@ -11,6 +11,7 @@ const MerchantPage = lazy(() => import('../site/pages').then((m) => ({ default: 
 const ReferalAPracticePage = lazy(() => import('../site/pages').then((m) => ({ default: m.ReferPage })));
 const OralSurgeryPage = lazy(() => import('../site/pages').then((m) => ({ default: m.OralSurgeryPage })));
 const DsoPage = lazy(() => import('../site/pages').then((m) => ({ default: m.DsoPage })));
+const PricingPage = lazy(() => import('../site/pages').then((m) => ({ default: m.PricingPage })));
 const BlogPage = lazy(() => import('./blog'));
 const BlogPostPage = lazy(() => import('./blog/blog-post'));
 const TermsPage = lazy(() => import('../site/pages').then((m) => ({ default: m.TermsPage })));
@@ -20,4 +21,4 @@ const PrivacyPolicyPage = lazy(() => import('../site/pages').then((m) => ({ defa
 
 
 
-export { OralSurgeryPage, DsoPage, TermsPage, AccessibilityPage, CookieSettingsPage, HomePage, AboutPage, ContactPage, ServicePage, VerificationPage, BillingPage, PostingPage, MerchantPage, ReferalAPracticePage, BlogPage, BlogPostPage, PrivacyPolicyPage };
+export { PricingPage, OralSurgeryPage, DsoPage, TermsPage, AccessibilityPage, CookieSettingsPage, HomePage, AboutPage, ContactPage, ServicePage, VerificationPage, BillingPage, PostingPage, MerchantPage, ReferalAPracticePage, BlogPage, BlogPostPage, PrivacyPolicyPage };

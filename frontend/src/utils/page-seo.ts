@@ -19,6 +19,11 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     description:
       'Outsourced dental insurance billing, verification, claims posting and merchant processing for dental practices nationwide. Book a free consultation.',
   },
+  '/pricing': {
+    title: 'Dental Billing Pricing | Claim IQ',
+    description:
+      'Flat monthly pricing per office: insurance verification from $750 and claims & collections from $1,000. Custom pricing for higher volumes.',
+  },
   '/about-us': {
     title: 'About Claim IQ | Dental Revenue Cycle Experts',
     description:
