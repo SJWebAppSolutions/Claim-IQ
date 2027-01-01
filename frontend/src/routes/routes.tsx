@@ -15,7 +15,9 @@ import {
   PrivacyPolicyPage,
   TermsPage,
   AccessibilityPage,
-  CookieSettingsPage
+  CookieSettingsPage,
+  OralSurgeryPage,
+  DsoPage
 } from '../pages';
 import { Layout } from '../components/layout';
 import NotFoundPage from '../pages/404';
@@ -32,6 +34,8 @@ const AppRoutes = () => {
         <Route path="services/dental-insurance-billing" element={<BillingPage />} />
         <Route path="services/claims-posting" element={<PostingPage />} />
         <Route path="services/merchant-processing" element={<MerchantPage />} />
+        <Route path="services/oral-surgery-billing" element={<OralSurgeryPage />} />
+        <Route path="services/dso-group-practices" element={<DsoPage />} />
         <Route path="refer-practice" element={<ReferalAPracticePage />} />
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:slug" element={<BlogPostPage />} />

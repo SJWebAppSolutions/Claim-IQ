@@ -2,6 +2,8 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { normalizeSEO } from '../../utils/seo';
 import { getConsent, onConsentChange } from '../../site/consent';
+import { META_PIXEL_ID, startMetaPixel } from '../../site/metaPixel';
+import { GA_MEASUREMENT_ID, startGoogleTag } from '../../site/googleTag';
 
 const useLayoutController = () => {
   const [pageData, setPageData] = useState<any>(null);
@@ -15,7 +17,19 @@ const useLayoutController = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  // Analytics and the Meta Pixel load only after the visitor agrees (cookie settings).
+  // The Meta Pixel is set up in code (site/metaPixel.ts) and starts only after
+  // the visitor allows advertising cookies.
+  // The Google tag (site/googleTag.ts) works the same way with analytics cookies.
+  useEffect(() => {
+    const start = () => {
+      startGoogleTag();
+      startMetaPixel();
+    };
+    start();
+    return onConsentChange(start);
+  }, []);
+
+  // Analytics from the database load only after the visitor agrees (cookie settings).
   useEffect(() => {
     if (!pageData?.script) return;
 
@@ -37,11 +51,13 @@ const useLayoutController = () => {
     const loaded = { analytics: false, ads: false };
     const apply = () => {
       const consent = getConsent();
-      if (consent.analytics && !loaded.analytics) {
+      // Skip the Google tag stored in the database so it never loads twice.
+      if (consent.analytics && !loaded.analytics && !GA_MEASUREMENT_ID) {
         loaded.analytics = true;
         pageData.script.analytics?.forEach((script: string) => injectScript(script));
       }
-      if (consent.ads && !loaded.ads) {
+      // Skip any pixel stored in the database so the pixel never loads twice.
+      if (consent.ads && !loaded.ads && !META_PIXEL_ID) {
         loaded.ads = true;
         pageData.script.metaPixel?.forEach((script: string) => injectScript(script));
       }

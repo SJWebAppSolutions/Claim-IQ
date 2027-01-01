@@ -49,6 +49,16 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     description:
       'Card processing for dental practices through our partner Payroc. Request a free rate review of your current statement.',
   },
+  '/services/oral-surgery-billing': {
+    title: 'Oral Surgery Billing & Verification | Claim IQ',
+    description:
+      'Outsourced oral surgery billing: benefits verified before surgery, complete claims with X-rays and narratives, follow-up, appeals and fast payment posting.',
+  },
+  '/services/dso-group-practices': {
+    title: 'Dental Billing for DSOs & Group Practices | Claim IQ',
+    description:
+      'Consistent outsourced dental billing for DSOs and multi-location groups: verification, claims, follow-up and posting inside each office\'s software.',
+  },
   '/contact-us': {
     title: 'Contact Claim IQ | Free Dental Billing Consultation',
     description:

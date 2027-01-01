@@ -5,9 +5,11 @@
 Key facts:
 
 - Specialties served: general dentistry, pediatric dentistry, oral surgery, periodontics, and orthodontics
-- Software: works inside the practice management software the office already uses, so there is no need to switch systems
+- Software: works inside the practice management software the office already uses, including Dentrix, Denticon, Eaglesoft, Open Dental and Curve Dental, so there is no need to switch systems
 - Patient information: signs a business associate agreement (BAA) with every client practice and works only in secure, practice-approved systems
-- Pricing: billing quotes depend on claim volume and the services chosen, and are provided after a free consultation
+- Pricing (per office location, per month; billed on actual volume): Insurance Verification $750 for 1–500 verifications, $999 for 501–700, $1,200 for 701–1,000 (includes short and long form verifications, write-back in the practice software, and 2-week onboarding and staff training). Insurance Claims & Collections $1,000 for under $40,000 in monthly insurance collections, $1,200 for $40,000–$100,000, $1,400 for $100,001–$149,000 (includes unlimited claims, unlimited attachments, claim follow-up, and payment posting). Custom pricing for higher volumes. Full pricing: https://claimiqconsulting.com/services#pricing
+- Free consultation: includes a billing and A/R review (current process, denial patterns, and aging claims) and a no-obligation estimate
+- Response time: replies to website messages within 24–48 hours
 - Getting started: free consultation, then onboarding (BAA and secure software access), then the Claim IQ team takes over the billing work, with regular reports and check-ins
 
 Contact:
@@ -24,17 +26,21 @@ Contact:
 - [Insurance Verification](https://claimiqconsulting.com/services/insurance-verification): Eligibility and benefit checks before the appointment, using short or long forms built for each specialty. Timing is tailored to each office; 2–3 days before the visit is typically recommended
 - [Dental Insurance Billing](https://claimiqconsulting.com/services/dental-insurance-billing): CDT coding, electronic and paper claims, attachments and narratives, secondary claims, follow-up on claims unpaid after 30 days, and denial appeals. Existing aging reports can be worked too
 - [Claims Posting](https://claimiqconsulting.com/services/claims-posting): EOB and ERA payments posted to the correct patient and procedure, typically within 24–48 hours of receipt, with write-offs, deposit reconciliation, and underpayment flags. Can be purchased on its own
-- [Merchant Processing](https://claimiqconsulting.com/services/merchant-processing): In-office, phone, and online patient card payments, processed by partner Payroc. Includes a free, no-obligation rate review
+- [Merchant Processing](https://claimiqconsulting.com/services/merchant-processing): In-office, phone, and online patient card payments, processed by partner Payroc. Includes a free, no-obligation rate review of a recent processing statement
+- [Oral Surgery Billing](https://claimiqconsulting.com/services/oral-surgery-billing): Verification with a long form built for oral surgery, complete claims with X-rays and narratives, follow-up, appeals, and payment posting for oral surgery practices
+- [DSO and Group Practices](https://claimiqconsulting.com/services/dso-group-practices): One consistent verification, billing, and posting process across locations and specialties, inside each office's practice software
 
 ## Company
 
+- [Home](https://claimiqconsulting.com/): Overview of Claim IQ's dental billing services, how onboarding works, and common questions
 - [About Claim IQ](https://claimiqconsulting.com/about-us): Background, mission, vision, and values
 - [Contact and free consultation](https://claimiqconsulting.com/contact-us): Request a consultation or ask a question
-- [Refer a Practice](https://claimiqconsulting.com/refer-practice): If a referred practice becomes a client, the referrer gets 10% off their Claim IQ bill for one month. The practice must agree to be contacted first
+- [Refer a Practice](https://claimiqconsulting.com/refer-practice): If a referred practice becomes a client, the referrer gets 10% off their Claim IQ bill for one month, applied in the first month after the referred practice signs up. The practice must agree to be contacted first
 
 ## Blog
 
 - [All articles](https://claimiqconsulting.com/blog): Dental billing and insurance guidance for practices
+- [How to Clean Up Your Dental Insurance Aging Report](https://claimiqconsulting.com/blog/dental-insurance-aging-report-cleanup): A step-by-step guide for dental offices to clean up unpaid insurance claims on the aging report, prioritize claims near timely filing deadlines and keep the report clean all year
 - [New Year Dental Insurance Verification Checklist](https://claimiqconsulting.com/blog/new-year-dental-insurance-verification-checklist): Eight-step checklist for verifying coverage when benefits reset and the CDT 2027 code set takes effect
 - [Why Dental Claims Get Denied (and How to Prevent It)](https://claimiqconsulting.com/blog/why-dental-claims-get-denied): Common denial causes and the front-office steps that prevent them
 
