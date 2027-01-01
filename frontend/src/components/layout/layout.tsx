@@ -5,6 +5,7 @@ import '../../site/site.css';
 import { Outlet, useLocation } from 'react-router-dom';
 import React, { useEffect, useRef } from 'react';
 import { trackPageView } from '../../site/metaPixel';
+import { gaPageView } from '../../site/googleTag';
 import { ScrollToTop } from '../scroll-to-top';
 import useLayoutController from './layout-controller';
 import SetSEODetails from '../seo/seo';
@@ -21,7 +22,11 @@ const Layout = () => {
   // Count page changes inside the site (the first page view is sent when the pixel starts).
   const firstPath = useRef(pathname);
   useEffect(() => {
-    if (pathname !== firstPath.current) trackPageView();
+    if (pathname !== firstPath.current) {
+      trackPageView();
+      // Wait a moment so the new page title is set before it is recorded.
+      setTimeout(() => gaPageView(pathname), 300);
+    }
     firstPath.current = '';
   }, [pathname]);
   const pageSeo = {

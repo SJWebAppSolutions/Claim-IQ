@@ -7,7 +7,8 @@ Key facts:
 - Specialties served: general dentistry, pediatric dentistry, oral surgery, periodontics, and orthodontics
 - Software: works inside the practice management software the office already uses, including Dentrix, Denticon, Eaglesoft, Open Dental and Curve Dental, so there is no need to switch systems
 - Patient information: signs a business associate agreement (BAA) with every client practice and works only in secure, practice-approved systems
-- Pricing: billing quotes depend on claim volume and the services chosen, and are provided after a free consultation that includes a billing and A/R review (current process, denial patterns, and aging claims)
+- Pricing (per office location, per month; billed on actual volume): Insurance Verification $750 for 1–500 verifications, $999 for 501–700, $1,200 for 701–1,000 (includes short and long form verifications, write-back in the practice software, and 2-week onboarding and staff training). Insurance Claims & Collections $1,000 for under $40,000 in monthly insurance collections, $1,200 for $40,000–$100,000, $1,400 for $100,001–$149,000 (includes unlimited claims, unlimited attachments, claim follow-up, and payment posting). Custom pricing for higher volumes. Full pricing: https://claimiqconsulting.com/services#pricing
+- Free consultation: includes a billing and A/R review (current process, denial patterns, and aging claims) and a no-obligation estimate
 - Response time: replies to website messages within 24–48 hours
 - Getting started: free consultation, then onboarding (BAA and secure software access), then the Claim IQ team takes over the billing work, with regular reports and check-ins
 

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import Html from './Html';
 import { trackLead } from './metaPixel';
+import { gaLead } from './googleTag';
 import home from './content/home';
 import services from './content/services';
 import about from './content/about';
@@ -89,6 +90,7 @@ async function send(form: HTMLFormElement, url: string, body: Record<string, str
     const res = await axios.post(url, body);
     if (res.data?.success) {
       trackLead(formName);
+      gaLead(formName);
       toast.success('Thank you! Your message was sent. We will be in touch soon.');
       form.reset();
     } else {
