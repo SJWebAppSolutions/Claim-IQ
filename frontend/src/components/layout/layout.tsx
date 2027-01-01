@@ -3,7 +3,8 @@ import SiteFooter from '../../site/SiteFooter';
 import CookieBanner from '../../site/CookieBanner';
 import '../../site/site.css';
 import { Outlet, useLocation } from 'react-router-dom';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { trackPageView } from '../../site/metaPixel';
 import { ScrollToTop } from '../scroll-to-top';
 import useLayoutController from './layout-controller';
 import SetSEODetails from '../seo/seo';
@@ -16,6 +17,13 @@ const Layout = () => {
   // Titles, descriptions and canonical links come from code (utils/page-seo.ts).
   // Shared values such as the social share image still come from the database.
   const page = getPageSEO(pathname);
+
+  // Count page changes inside the site (the first page view is sent when the pixel starts).
+  const firstPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname !== firstPath.current) trackPageView();
+    firstPath.current = '';
+  }, [pathname]);
   const pageSeo = {
     ...seo,
     title: page.title,

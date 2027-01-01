@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import Html from './Html';
+import { trackLead } from './metaPixel';
 import home from './content/home';
 import services from './content/services';
 import about from './content/about';
@@ -15,11 +16,34 @@ import svcPosting from './content/svc-posting';
 import svcMerchant from './content/svc-merchant';
 import ver0 from './content/svc-verification-0';
 import ver2 from './content/svc-verification-2';
+import svcOralSurgery from './content/svc-oral-surgery';
+import svcDso from './content/svc-dso';
+import { BLOG_POSTS, formatDate } from '../utils/blog';
 
 const API = import.meta.env.VITE_API_URL;
 const FALLBACK = 'Something went wrong. Please call 943-294-7296 or email info@claimiqconsulting.com.';
 
-export const HomePage = () => <Html html={home} />;
+// "From the blog" on the home page always shows the two newest posts.
+const BLOG_IMAGES: Record<string, [string, string]> = {
+  'why-dental-claims-get-denied': ['/images/photo-8171198.jpg', 'Professionals reviewing claim paperwork at a desk'],
+  'new-year-dental-insurance-verification-checklist': ['/images/photo-8204396.jpg', 'Smiling front desk specialist with a headset at her computer'],
+};
+const FALLBACK_IMAGE: [string, string] = ['/images/photo-6914022.jpg', 'Office staff reviewing a report together at a desk'];
+const escAttr = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const blogCards = BLOG_POSTS.slice(0, 2)
+  .map((post) => {
+    const [src, alt] = post.image ? [post.image, post.imageAlt || post.title] : BLOG_IMAGES[post.slug] || FALLBACK_IMAGE;
+    return `<a href="/blog/${post.slug}" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; color: #0F172A">
+          <img src="${escAttr(src)}" alt="${escAttr(alt)}" style="width: 100%; aspect-ratio: 16 / 7; background: #DCE6F5; object-fit: cover; display: block">
+          <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; color: #475569">${formatDate(post.date)} · ${post.readMinutes} min read</span><h3 style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">${escAttr(post.title)}</h3><span style="font-weight: 700; color: #1D4ED8; font-size: 15px">Read article →</span></div>
+        </a>`;
+  })
+  .join('\n        ');
+const homeHtml = home.replace('<!--BLOG_CARDS-->', blogCards);
+
+export const HomePage = () => <Html html={homeHtml} />;
+export const OralSurgeryPage = () => <Html html={svcOralSurgery} />;
+export const DsoPage = () => <Html html={svcDso} />;
 export const ServicesPage = () => <Html html={services} />;
 export const AboutPage = () => <Html html={about} />;
 export const BillingPage = () => <Html html={svcBilling} />;
@@ -53,7 +77,7 @@ const looksLikeSpam = (form: HTMLFormElement) => {
   return Boolean(trap?.value) || (openedAt > 0 && Date.now() - openedAt < 3000);
 };
 
-async function send(form: HTMLFormElement, url: string, body: Record<string, string>) {
+async function send(form: HTMLFormElement, url: string, body: Record<string, string>, formName: string) {
   if (looksLikeSpam(form)) {
     toast.success('Thank you! Your message was sent. We will be in touch soon.');
     form.reset();
@@ -64,6 +88,7 @@ async function send(form: HTMLFormElement, url: string, body: Record<string, str
   try {
     const res = await axios.post(url, body);
     if (res.data?.success) {
+      trackLead(formName);
       toast.success('Thank you! Your message was sent. We will be in touch soon.');
       form.reset();
     } else {
@@ -97,7 +122,7 @@ export const ContactPage = () => {
       email: val(fd, 'email'),
       telephone: val(fd, 'phone'),
       message: `${val(fd, 'message')}\n\n${details.join('\n')}`,
-    });
+    }, 'Contact form');
   };
   return <Html html={contact} onSubmit={onSubmit} />;
 };
@@ -110,7 +135,7 @@ export const ReferPage = () => {
     e.preventDefault();
     const fd = new FormData(form);
     const keys = ['yourName', 'yourEmail', 'yourPhone', 'practiceName', 'contactPersonName', 'theirEmail', 'theirPhone', 'notes'];
-    send(form, `${API}/api/referral/message`, Object.fromEntries(keys.map((k) => [k, val(fd, k)])));
+    send(form, `${API}/api/referral/message`, Object.fromEntries(keys.map((k) => [k, val(fd, k)])), 'Referral form');
   };
   return <Html html={refer} onSubmit={onSubmit} />;
 };

@@ -2,6 +2,7 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { normalizeSEO } from '../../utils/seo';
 import { getConsent, onConsentChange } from '../../site/consent';
+import { META_PIXEL_ID, startMetaPixel } from '../../site/metaPixel';
 
 const useLayoutController = () => {
   const [pageData, setPageData] = useState<any>(null);
@@ -15,7 +16,14 @@ const useLayoutController = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  // Analytics and the Meta Pixel load only after the visitor agrees (cookie settings).
+  // The Meta Pixel is set up in code (site/metaPixel.ts) and starts only after
+  // the visitor allows advertising cookies.
+  useEffect(() => {
+    startMetaPixel();
+    return onConsentChange(startMetaPixel);
+  }, []);
+
+  // Analytics from the database load only after the visitor agrees (cookie settings).
   useEffect(() => {
     if (!pageData?.script) return;
 
@@ -41,7 +49,8 @@ const useLayoutController = () => {
         loaded.analytics = true;
         pageData.script.analytics?.forEach((script: string) => injectScript(script));
       }
-      if (consent.ads && !loaded.ads) {
+      // Skip any pixel stored in the database so the pixel never loads twice.
+      if (consent.ads && !loaded.ads && !META_PIXEL_ID) {
         loaded.ads = true;
         pageData.script.metaPixel?.forEach((script: string) => injectScript(script));
       }
