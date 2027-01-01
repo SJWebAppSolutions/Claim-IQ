@@ -17,7 +17,8 @@ import {
   AccessibilityPage,
   CookieSettingsPage,
   OralSurgeryPage,
-  DsoPage
+  DsoPage,
+  PricingPage
 } from '../pages';
 import { Layout } from '../components/layout';
 import NotFoundPage from '../pages/404';
@@ -27,6 +28,7 @@ const AppRoutes = () => {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="pricing" element={<PricingPage />} />
         <Route path="about-us" element={<AboutPage />} />
         <Route path="contact-us" element={<ContactPage />} />
         <Route path="services" element={<ServicePage />} />

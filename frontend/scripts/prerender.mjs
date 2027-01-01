@@ -64,7 +64,7 @@ function page(html, seo, route = '') {
 
 const routes = [
   '/', '/services', '/services/insurance-verification', '/services/dental-insurance-billing',
-  '/services/claims-posting', '/services/merchant-processing', '/services/oral-surgery-billing', '/services/dso-group-practices', '/about-us', '/contact-us',
+  '/services/claims-posting', '/services/merchant-processing', '/services/oral-surgery-billing', '/services/dso-group-practices', '/pricing', '/about-us', '/contact-us',
   '/refer-practice', '/blog', '/privacy-policy', '/terms-of-use', '/accessibility', '/cookie-settings',
   ...blogSlugs().map((s) => `/blog/${s}`),
 ];

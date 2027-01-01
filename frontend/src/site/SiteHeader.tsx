@@ -5,6 +5,7 @@ import Logo from './Logo';
 const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/services', label: 'Services' },
+  { to: '/pricing', label: 'Pricing' },
   { to: '/about-us', label: 'About' },
   { to: '/blog', label: 'Blog' },
   { to: '/refer-practice', label: 'Refer a Practice' },
